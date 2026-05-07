@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c342t3cdqtb0u"]
+
+[ext_resource type="Texture2D" uid="uid://b4xf0ybahqkps" path="res://assets/Fundo espacial.jpg" id="1_fgabe"]
+[ext_resource type="PackedScene" uid="uid://clsoac261hjal" path="res://Cenas/Objetos/Player.tscn" id="2_smgjf"]
+[ext_resource type="PackedScene" uid="uid://k7bs4c0msjgi" path="res://Cenas/Objetos/Meteoro.tscn" id="3_e2648"]
+[ext_resource type="PackedScene" uid="uid://c7q47ixtu8gvd" path="res://Cenas/spwanmet.tscn" id="4_00gu5"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1154.0
+offset_bottom = 645.0
+texture = ExtResource("1_fgabe")
+
+[node name="Player" parent="." instance=ExtResource("2_smgjf")]
+position = Vector2(161, 289)
+scale = Vector2(1.83615, -3.0663)
+
+[node name="Meteoro" parent="." instance=ExtResource("3_e2648")]
+position = Vector2(597, 193)
+
+[node name="Node2D" parent="." instance=ExtResource("4_00gu5")]

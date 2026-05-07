@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://clsoac261hjal"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_kg54s"]
+[ext_resource type="Texture2D" uid="uid://blgrpesb0uecl" path="res://assets/Nave.png" id="2_8mxir"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mn4l2"]
+atlas = ExtResource("2_8mxir")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etkno"]
+atlas = ExtResource("2_8mxir")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a26p"]
+atlas = ExtResource("2_8mxir")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lnjic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mn4l2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etkno")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a26p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ld1vn"]
+size = Vector2(26, 22)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_kg54s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(17, 0)
+scale = Vector2(2.09375, 1.65625)
+sprite_frames = SubResource("SpriteFrames_lnjic")
+autoplay = "default"
+frame_progress = 0.620554
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -1)
+shape = SubResource("RectangleShape2D_ld1vn")

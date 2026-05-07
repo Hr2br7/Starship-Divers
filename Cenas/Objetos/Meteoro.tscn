@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://k7bs4c0msjgi"]
+
+[ext_resource type="Script" path="res://Cenas/Objetos/meteoro.gd" id="1_pn5tg"]
+[ext_resource type="Texture2D" uid="uid://blocfkb5ytqci" path="res://assets/Meteoro.png" id="2_7ajsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udtmb"]
+atlas = ExtResource("2_7ajsl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5top"]
+atlas = ExtResource("2_7ajsl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycuai"]
+atlas = ExtResource("2_7ajsl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gm07"]
+atlas = ExtResource("2_7ajsl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tu7jr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udtmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5top")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycuai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gm07")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_473i1"]
+size = Vector2(166.75, 125)
+
+[node name="Meteoro" type="CharacterBody2D"]
+script = ExtResource("1_pn5tg")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4, -1)
+scale = Vector2(14.1016, 9.35157)
+sprite_frames = SubResource("SpriteFrames_tu7jr")
+frame_progress = 0.651999
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.375, 1.5)
+shape = SubResource("RectangleShape2D_473i1")
